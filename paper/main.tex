@@ -49,11 +49,11 @@ Inequalities in real algebra and combinatorics often reveal far sharper structur
 
 In this work we construct and formally verify a cohesive 26-theorem corpus spanning five classical inequality domains whose algebraic deficit structures interlock tightly:
 \begin{enumerate}
-  \item \textbf{Shapiro cyclic sums and sharp integer refutations (Section~\ref{sec:shapiro}):} Nesbitt ($n=3$)~\cite{Nesbitt1903}, Mordell--Shapiro ($n=4$)~\cite{Mordell1958}, Shapiro ($n=5$)~\cite{Shapiro1954}, all-$N$ Lagrange--Cauchy--Schwarz, and exact strictly positive integer refutations at both sharp failure thresholds $n=14$ (even, shifted from Troesch~\cite{Troesch1985}) and $n=25$ (odd, shifted from Daykin~\cite{Daykin1971}), matching the exact validity boundary established by Troesch~\cite{Troesch1989} and Bushell--McLeod~\cite{BushellMcLeod2002}.
-  \item \textbf{All-$N$ Karamata, Muirhead, Chebyshev, and doubly-stochastic contraction towers (Section~\ref{sec:majorization}):} Karamata's discrete Abel-summation majorization~\cite{Karamata1932}, Hardy--Littlewood--P\'olya Robin Hood $T$-transform quadratic and cubic deficits~\cite{HardyLittlewoodPolya1952,MarshallOlkinArnold2011}, complete degree-$3$ and degree-$4$ Muirhead partition lattices~\cite{Muirhead1903}, all-$N$ Chebyshev rearrangement, and a universal all-$N$ doubly-stochastic $L^2$ variance contraction identity.
-  \item \textbf{All-$N$ Acz\'el--Bellman--Popoviciu Lorentzian cones (Section~\ref{sec:lorentz}):} Acz\'el's hyperbolic-cone Cauchy--Schwarz deficit~\cite{Aczel1956} in both cleared all-$N$ SOS and direct uncancelled forms, Bellman's Minkowski--Lorentz reverse triangle law~\cite{Bellman1956}, rational Pythagorean Lorentz-boost covariance, and Popoviciu's~\cite{Popoviciu1959} conjugate-exponent $(p=3,q=3/2)$ Lorentzian--H\"older factorization.
-  \item \textbf{Rado and Popoviciu incremental AM--GM towers (Section~\ref{sec:radopop}):} Exact squared factorizations with biconditional equality loci for the additive Rado ($n=3,4$) and multiplicative Popoviciu ($n=3,4$) incremental mean gaps~\cite{Bullen2003}.
-  \item \textbf{Vasc--Schur--Motzkin--Choi--Lam positivity cones (Section~\ref{sec:vascmotzkin}):} Vasc's (C\^{\i}rtoaje~\cite{Cirtoaje2006}) global real quartic $3$-square cyclic SOS and its non-equilateral heptagon zero curve $P_7(t)=t^3+t^2-2t-1$, global real degree-$4$ Schur $2$-square SOS, Motzkin's Hilbert-17 multiplier certificate~\cite{Motzkin1967}, and the Choi--Lam sextic~\cite{ChoiLam1977} paired with the universal all-$N$ cyclic Laplacian cone.
+  \item \textbf{Shapiro cyclic sums and sharp integer refutations (Section~\ref{sec:shapiro}):} Nesbitt ($n=3$)~\cite{Nesbitt1903}, Mordell--Shapiro ($n=4$)~\cite{Mordell1958}, Shapiro ($n=5$)~\cite{Shapiro1954,Mordell1958}, all-$N$ Lagrange--Cauchy--Schwarz, and exact strictly positive integer refutations at both sharp failure thresholds $n=14$ (even, shifted from Troesch~\cite{Troesch1985}) and $n=25$ (odd, shifted from Daykin~\cite{Daykin1971}; cf.\ Malcolm~\cite{Malcolm1971}), matching the exact validity boundary established by Troesch~\cite{Troesch1989} and Bushell--McLeod~\cite{BushellMcLeod2002}.
+  \item \textbf{All-$N$ Karamata, Muirhead, Chebyshev, and doubly-stochastic contraction towers (Section~\ref{sec:majorization}):} Karamata's discrete Abel-summation majorization~\cite{Karamata1932}, Hardy--Littlewood--P\'olya Robin Hood $T$-transform quadratic and cubic deficits~\cite{HardyLittlewoodPolya1952,MarshallOlkinArnold2011}, complete degree-$3$ and degree-$4$ Muirhead partition lattices~\cite{Muirhead1903}, all-$N$ Chebyshev rearrangement, and a universal all-$N$ doubly-stochastic $L^2$ variance contraction identity (cf.\ Birkhoff~\cite{Birkhoff1946}).
+  \item \textbf{All-$N$ Acz\'el--Bellman--Popoviciu Lorentzian cones (Section~\ref{sec:lorentz}):} Acz\'el's hyperbolic-cone Cauchy--Schwarz deficit~\cite{Aczel1956} in both cleared all-$N$ SOS and direct uncancelled forms, Bellman's Minkowski--Lorentz reverse triangle law~\cite{Bellman1956}, rational Pythagorean Lorentz-boost covariance, and Popoviciu's~\cite{Popoviciu1959} two-term ($N=1$) conjugate-exponent $(p=3,q=3/2)$ Lorentzian--H\"older factorization.
+  \item \textbf{Rado and Popoviciu incremental AM--GM towers (Section~\ref{sec:radopop}):} Exact squared factorizations with biconditional equality loci for the additive Rado ($n=3,4$) and multiplicative Popoviciu ($n=3,4$) incremental mean gaps~\cite{HardyLittlewoodPolya1952,Bullen1971,Bullen2003}.
+  \item \textbf{Vasc--Schur--Motzkin--Choi--Lam positivity cones (Section~\ref{sec:vascmotzkin}):} Vasc's (C\^{\i}rtoaje~\cite{Cirtoaje2006}) global real quartic $3$-square cyclic SOS and its non-equilateral heptagon zero curve $P_7(t)=t^3+t^2-2t-1$, global real degree-$4$ Schur $2$-square SOS~\cite{HardyLittlewoodPolya1952}, Motzkin's Hilbert-17 multiplier certificate~\cite{Motzkin1967}, and the Choi--Lam sextic~\cite{ChoiLam1977} paired with the universal all-$N$ cyclic Laplacian cone.
 \end{enumerate}
 
 Every theorem is formalized in standalone zero-Mathlib Lean~4.36.0 (\code{lean/ShapiroKaramataAczelVascGeometry.lean}) with \code{-DwarningAsError=true}, zero \code{sorry}, and core axioms only (\code{propext}, \code{Classical.choice}, \code{Quot.sound}), paired with an AST-audited zero-division SymPy and \code{pytest} test suite (\code{scripts/verify_zero_float.py}, \code{tests/test_cyclic_majorization_geometry.py}). Section~\ref{sec:scope} details the exact scope boundary and real-extension lifting.
@@ -64,7 +64,7 @@ For positive real (or integer) tuples $x=(x_1,\dots,x_n)$ with cyclic indices $x
 \[
 S_n(x) = \sum_{i=1}^{n} \frac{x_i}{x_{i+1}+x_{i+2}}.
 \]
-Shapiro conjectured $S_n(x) \ge n/2$ for all $n \ge 3$. After decades of work by Mordell~\cite{Mordell1958}, Daykin~\cite{Daykin1971}, Troesch~\cite{Troesch1985,Troesch1989}, and Bushell--McLeod~\cite{BushellMcLeod2002}, the complete validity threshold is known: $S_n(x) \ge n/2$ holds for all even $n \le 12$ and all odd $n \le 23$, and fails for all even $n \ge 14$ and all odd $n \ge 25$.
+Shapiro conjectured $S_n(x) \ge n/2$ for all $n \ge 3$. After decades of work by Mordell~\cite{Mordell1958}, Daykin~\cite{Daykin1971}, Malcolm~\cite{Malcolm1971}, Troesch~\cite{Troesch1985,Troesch1989}, and Bushell--McLeod~\cite{BushellMcLeod2002}, the complete validity threshold is known: $S_n(x) \ge n/2$ holds for all even $n \le 12$ and all odd $n \le 23$, and fails for all even $n \ge 14$ and all odd $n \ge 25$.
 
 \begin{theorem}[Nesbitt $n=3$ Exact SOS]\label{thm:nesbitt}
 \textup{(\codetbl{nesbitt_n3_exact_sos})} For all $a,b,c > 0$,
@@ -120,7 +120,7 @@ its exact cyclic sum $S_{25}(w_{25}) = P_{25}/Q_{25}$ satisfies $Q_{25} > 0$ and
 
 \section{Karamata--Muirhead Majorization, Chebyshev, and Stochastic Contraction}\label{sec:majorization}
 
-Majorization $y \prec x$ provides the discrete comparison order governing Schur-convex functions, symmetric monomial means, and Birkhoff stochastic averaging~\cite{Karamata1932,HardyLittlewoodPolya1952,MarshallOlkinArnold2011}. We certify six algebraic theorems spanning arbitrary dimension $N$ and complete degree-$3$ and degree-$4$ Muirhead lattices.
+Majorization $y \prec x$ provides the discrete comparison order governing Schur-convex functions, symmetric monomial means, and Birkhoff stochastic averaging~\cite{Karamata1932,Birkhoff1946,HardyLittlewoodPolya1952,MarshallOlkinArnold2011}. We certify six algebraic theorems spanning arbitrary dimension $N$ and complete degree-$3$ and degree-$4$ Muirhead lattices.
 
 \begin{theorem}[All-$N$ Karamata Abel-Summation Majorization]\label{thm:karamata}
 \textup{(\codetbl{all_N_karamata_abel_summation_majorization})} Let $N \in \mathbb{N}$ and write $S_x(k) = \sum_{i=1}^k x_i$, $S_y(k) = \sum_{i=1}^k y_i$. For any slope sequence $c$ and any sequences $x,y$,
@@ -221,8 +221,8 @@ a_0'b_0' - a_1'b_1' = (p^2-q^2)^2(a_0 b_0 - a_1 b_1), \\
 \end{align*}
 \end{theorem}
 
-\begin{theorem}[Popoviciu $(p=3, q=3/2)$ Lorentzian--H\"older Factorization]\label{thm:pop_lorentz}
-\textup{(\codetbl{popoviciu_lorentzian_holder_cubic_sos})} Setting $b_k = y_k^2$ so that $b_k^{3/2} = y_k^3$ for conjugate H\"older exponents $1/3 + 2/3 = 1$~\cite{Popoviciu1959}, for all $0 \le a_1 \le a_0$ and $0 \le y_1 \le y_0$,
+\begin{theorem}[Two-Term ($N=1$) Popoviciu $(p=3, q=3/2)$ Lorentzian--H\"older Factorization]\label{thm:pop_lorentz}
+\textup{(\codetbl{popoviciu_lorentzian_holder_cubic_sos})} Setting $b_k = y_k^2$ so that $b_k^{3/2} = y_k^3$ ($k=0,1$) for conjugate H\"older exponents $1/3 + 2/3 = 1$ in the two-term ($N=1$) Lorentzian cone~\cite{Popoviciu1959}, for all $0 \le a_1 \le a_0$ and $0 \le y_1 \le y_0$,
 \begin{align*}
 (a_0 y_0^2 - a_1 y_1^2)^3 - (a_0^3 - a_1^3)(y_0^3 - y_1^3)^2
 = (a_0 y_1 - a_1 y_0)^2\Bigl(&a_0 y_1(y_0^3 - y_1^3) + a_1 y_0(y_0^3 - y_1^3) \\
@@ -233,7 +233,7 @@ When $a_1 > 0$, $y_1 > 0$, and $y_1 < y_0$, equality holds if and only if $a_0 y
 
 \section{Rado and Popoviciu Incremental AM--GM Towers}\label{sec:radopop}
 
-Writing $A_n$ and $G_n$ for the arithmetic and geometric means of $n$ positive numbers, Rado's additive tower asserts $n(A_n - G_n) \ge (n-1)(A_{n-1} - G_{n-1})$ while Popoviciu's multiplicative tower asserts $(A_n/G_n)^n \ge (A_{n-1}/G_{n-1})^{n-1}$~\cite{Bullen2003}. Clearing radicals by natural polynomial substitutions produces exact one-line squared factorizations with sharp equality biconditionals.
+Writing $A_n$ and $G_n$ for the arithmetic and geometric means of $n$ positive numbers, Rado's additive tower asserts $n(A_n - G_n) \ge (n-1)(A_{n-1} - G_{n-1})$ while Popoviciu's multiplicative tower asserts $(A_n/G_n)^n \ge (A_{n-1}/G_{n-1})^{n-1}$~\cite{HardyLittlewoodPolya1952,Bullen1971,Bullen2003}. Clearing radicals by natural polynomial substitutions produces exact one-line squared factorizations with sharp equality biconditionals.
 
 \begin{theorem}[Rado $n=3$ Incremental AM--GM]\label{thm:rado3}
 \textup{(\codetbl{rado_incremental_amgm_n3_sos})} Under $a=x^6$, $b=y^6$, $c=z^6$ ($G_2=x^3y^3$, $G_3=x^2y^2z^2$), for all $x,y,z > 0$,
@@ -269,7 +269,7 @@ with equality if and only if $S = 3d$ (i.e., $d = A_3$).
 
 \section{Vasc--Schur Quartic Cones, Motzkin Hilbert-17, and Choi--Lam Cones}\label{sec:vascmotzkin}
 
-The boundary between positive semidefinite (PSD) polynomials and sums of squares (SOS) is illuminated by four landmark ternary forms: Vasc's asymmetric cyclic quartic~\cite{Cirtoaje2006}, Schur's degree-$4$ form, Motzkin's non-SOS sextic~\cite{Motzkin1967}, and the Choi--Lam sextic~\cite{ChoiLam1977}.
+The boundary between positive semidefinite (PSD) polynomials and sums of squares (SOS) is illuminated by four landmark ternary forms: Vasc's asymmetric cyclic quartic~\cite{Cirtoaje2006}, Schur's degree-$4$ form~\cite{HardyLittlewoodPolya1952}, Motzkin's non-SOS sextic~\cite{Motzkin1967}, and the Choi--Lam sextic~\cite{ChoiLam1977}.
 
 \begin{theorem}[Vasc Quartic Cyclic $3$-Square SOS]\label{thm:vasc}
 \textup{(\codetbl{vasc_quartic_cyclic_three_square_sos})} For ALL $a,b,c \in \mathbb{Z}$ (and hence all $a,b,c \in \mathbb{R}$, without sign restrictions),
@@ -311,7 +311,13 @@ Consequently $M(x,y) \ge 0$ globally (including $(0,0)$ where $M(0,0)=1>0$), and
 \textup{(\codetbl{choi_lam_and_all_N_cyclic_laplacian_cone})} For all $a,b,c,x,y,z \in \mathbb{Z}$, every $N \in \mathbb{N}$, and any sequence $u : \mathbb{N} \to \mathbb{Z}$ with cyclic successor $\mathrm{nxt}(i) = 1$ if $i = N+1$ and $i+1$ otherwise:
 \begin{enumerate}
   \item $2(a^3+b^3+c^3-3abc) = (a+b+c)\bigl((a-b)^2+(b-c)^2+(c-a)^2\bigr)$, hence $3abc \le a^3+b^3+c^3$ whenever $a+b+c \ge 0$;
-  \item $3x^2y^2z^2 \le x^4y^2 + y^4z^2 + z^4x^2$ over all of $\mathbb{Z}$ (and $\mathbb{R}$)~\cite{ChoiLam1977};
+  \item $3x^2y^2z^2 \le x^4y^2 + y^4z^2 + z^4x^2$ over all of $\mathbb{Z}$ (and $\mathbb{R}$)~\cite{ChoiLam1977}, certified by setting $U=x^4y^2$, $V=y^4z^2$, $W=z^4x^2$ ($27UVW = (3x^2y^2z^2)^3$) in the degree-$18$ cubic AM--GM SOS identity
+  \begin{align*}
+  2\bigl((U+V+W)^3 - 27UVW\bigr)
+  &= (U+V+W)\bigl((U-V)^2+(V-W)^2+(W-U)^2\bigr) \\
+  &\quad + 6\bigl(W(U-V)^2 + U(V-W)^2 + V(W-U)^2\bigr) \ge 0
+  \end{align*}
+  and invoking strict monotonicity of $t \mapsto t^3$;
   \item $\sum_{i=1}^{N+1} (u_i - u_{\mathrm{nxt}(i)})^2 = 2\sum_{i=1}^{N+1} u_i^2 - 2\sum_{i=1}^{N+1} u_i u_{\mathrm{nxt}(i)} \ge 0$.
 \end{enumerate}
 \end{theorem}
@@ -382,7 +388,7 @@ Consequently $M(x,y) \ge 0$ globally (including $(0,0)$ where $M(0,0)=1>0$), and
 \end{axis}
 \end{tikzpicture}
 \end{minipage}
-\caption{High-precision diagnostic landscapes computed verbatim by \texttt{compute\_fig1\_coords.py} (35-digit \texttt{mpmath}). \textbf{Panel~A:} Relative Shapiro excess $10^4(S_n(x+\varepsilon\mathbf{1})/(n/2)-1)$ versus shift fraction $1000\delta$, showing the negative refutation intervals below $1000\delta_{14}^* \approx 0.29009$ and $1000\delta_{25}^* \approx 2.7086$ together with the kernel-certified strictly positive integer witnesses $w_{14}$ and $w_{25}$ (markers). \textbf{Panel~B:} Normalized Vasc quartic deficit $D_{\mathrm{Vasc}}(t)/(a^2+b^2+c^2)^2$ along the heptagon rational curve $(t^2+t+1,\,4-t^2,\,2-t)$, touching zero quadratically at all three non-equilateral roots $r_k = 2\cos(2k\pi/7)$ of $P_7(t)=t^3+t^2-2t-1$.}
+\caption{High-precision diagnostic landscapes computed verbatim by \texttt{compute\_fig1\_coords.py} (35-digit \texttt{mpmath}). \textbf{Panel~A:} Relative Shapiro excess $10^4(S_n(x+\varepsilon\mathbf{1})/(n/2)-1)$ versus shift fraction $1000\delta$, showing the negative refutation intervals below $1000\delta_{14}^* \approx 0.29009$ and $1000\delta_{25}^* \approx 2.7086$ together with the kernel-certified strictly positive integer witnesses $w_{14}$ and $w_{25}$ (markers). \textbf{Panel~B:} Normalized Vasc quartic deficit $D_{\mathrm{Vasc}}(t)/(a^2+b^2+c^2)^2$ along the heptagon rational curve $(t^2+t+1,\,4-t^2,\,2-t)$, touching zero quadratically at all three non-equilateral roots $r_k = 2\cos\bigl(2(4-k)\pi/7\bigr)$ ($k=1,2,3$, ordered $r_1 < r_2 < r_3$) of $P_7(t)=t^3+t^2-2t-1$.}
 \label{fig:landscapes}
 \end{figure}
 \FloatBarrier
@@ -392,7 +398,7 @@ Consequently $M(x,y) \ge 0$ globally (including $(0,0)$ where $M(0,0)=1>0$), and
 All 26 theorems are verified in standalone zero-Mathlib Lean~4.36.0 (\code{lean/ShapiroKaramataAczelVascGeometry.lean}) compiled with \code{-DwarningAsError=true} and audited 1:1 in \code{lean/AuditAxioms.lean} (every theorem depends solely on Lean~4 core axioms \code{propext}, \code{Classical.choice}, \code{Quot.sound}, or no axioms; zero \code{sorry}, zero \code{native_decide}, zero dead private lemmas). Independent exact symbolic verification is provided by \code{scripts/verify_zero_float.py} and \code{tests/test_cyclic_majorization_geometry.py}, both enforced by a strict AST zero-float and zero-division gate banning every \code{/} and \code{/=} operator, float/complex literal, negative integer power, and numerical solver. Figure~\ref{fig:landscapes} is generated separately by \code{scripts/compute_fig1_coords.py} using 35-digit \code{mpmath} precision and pasted verbatim into the manuscript.
 
 \begin{remark}[Scope Boundary and Exact Real-Extension Lifting]\label{rem:scope}
-The standalone Lean~4.36.0 development works natively over $\mathbb{Z}$ (and finite sums over $\mathbb{N}\to\mathbb{Z}$) with zero Mathlib dependency. Every algebraic identity in Theorems~\ref{thm:nesbitt}--\ref{thm:choilam} (except the concrete witness evaluations Theorems~\ref{thm:shapiro14}--\ref{thm:shapiro25}, which are already exact inequalities in $\mathbb{Q}_{>0} \subset \mathbb{R}_{>0}$) is a universal polynomial identity over $\mathbb{Z}$, hence holds identically in every commutative ring and in particular over $\mathbb{R}$. Because every nonnegativity claim and equality biconditional is established from explicit sums of squares and explicit positive-factor products on the stated real domain (rather than topological density), each theorem lifts directly to $\mathbb{R}$ without approximation. Conversely, we do \emph{not} claim standalone Lean formalizations of Shapiro's inequality across the intermediate dimensions $6 \le n \le 12$ or odd $7 \le n \le 23$ (whose proofs require analytic convex-hull arguments~\cite{Troesch1989,BushellMcLeod2002}), nor do we re-prove the non-SOS impossibility of Motzkin's form (cited from~\cite{Motzkin1967,ChoiLam1977}).
+The standalone Lean~4.36.0 development works natively over $\mathbb{Z}$ (and finite sums over $\mathbb{N}\to\mathbb{Z}$) with zero Mathlib dependency. Every algebraic identity in Theorems~\ref{thm:nesbitt}--\ref{thm:choilam} (except the concrete witness evaluations Theorems~\ref{thm:shapiro14}--\ref{thm:shapiro25}, which are already exact inequalities in $\mathbb{Q}_{>0} \subset \mathbb{R}_{>0}$) is a universal polynomial identity over $\mathbb{Z}$, hence holds identically in every commutative ring and in particular over $\mathbb{R}$. Furthermore, every inequality and equality biconditional proved in Lean relies strictly on ordered-domain reasoning---explicit sums of squares, positive-factor products, positive-factor cancellation ($A_2>0$ in Theorem~\ref{thm:aczel_direct} and $x^2+y^2>0$ in Theorem~\ref{thm:motzkin}), sign extraction from squared bounds (Theorem~\ref{thm:aczel_sos}), and strict monotonicity of $t \mapsto t^3$ (Theorem~\ref{thm:choilam})---with zero reliance on integer discreteness or topological density, so every formalized theorem lifts directly to any ordered field including $\mathbb{R}$. Conversely, the classical real-variable corollaries noted in prose invoke elementary field, radical, or trigonometric bridge steps external to the Lean $\mathbb{Z}$-kernel: positive-denominator division (Theorems~\ref{thm:nesbitt}, \ref{thm:pop3}, \ref{thm:pop4}), real square roots (Theorems~\ref{thm:mordell4}, \ref{thm:shapiro5}, \ref{thm:bellman}), radical substitutions $a=x^6$, $d=W^4$, $b_k=y_k^2$ (Theorems~\ref{thm:pop_lorentz}, \ref{thm:rado3}, \ref{thm:rado4}), and the trigonometric identification of the roots of $P_7$ as $2\cos(2k\pi/7)$ (Theorem~\ref{thm:vasc_hept}). Likewise, we do \emph{not} claim standalone Lean formalizations of Shapiro's inequality across intermediate dimensions $6 \le n \le 12$ or odd $7 \le n \le 23$ (which require analytic convex-hull arguments~\cite{Troesch1989,BushellMcLeod2002}), nor do we re-prove the non-SOS impossibility of Motzkin's form (cited from~\cite{Motzkin1967,ChoiLam1977}).
 \end{remark}
 
 \begin{longtable}{@{}r >{\raggedright\arraybackslash}p{7.1cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{5.0cm}@{}}
@@ -426,7 +432,7 @@ The standalone Lean~4.36.0 development works natively over $\mathbb{Z}$ (and fin
 14 & \codetbl{aczel_all_N_uncancelled_direct_bound} & $\forall N, A_2\le a_0^2$ & Uncancelled $Q(a)Q(b)\le B(a,b)^2$ \\
 15 & \codetbl{bellman_all_N_minkowski_lorentz_triangle} & $\forall N$, future cone & $2B(a,b)\ge 0$ \& $4Q(a)Q(b)\le(2B)^2$ \\
 16 & \codetbl{lorentz_rational_boost_invariance} & $\forall a,b,p,q\in\mathbb{Z}$ & $(p^2-q^2)^2$ \& $(p^2-q^2)^4$ scaling \\
-17 & \codetbl{popoviciu_lorentzian_holder_cubic_sos} & $0\le a_1\le a_0, y_1\le y_0$ & $(a_0y_1-a_1y_0)^2\cdot(\text{pos})$ + iff \\
+17 & \codetbl{popoviciu_lorentzian_holder_cubic_sos} & $0\le a_1\le a_0, 0\le y_1\le y_0$ & $(a_0y_1-a_1y_0)^2\cdot(\text{pos})$ + iff \\
 18 & \codetbl{rado_incremental_amgm_n3_sos} & $x,y,z>0$ & $(z^2-xy)^2(z^2+2xy)$ + iff \\
 19 & \codetbl{rado_incremental_amgm_n4_sos} & $W,T>0$ & $(W-T)^2(W^2+2WT+3T^2)$ + iff \\
 20 & \codetbl{popoviciu_incremental_amgm_n3_sos} & $a,b,c>0$ & $(a+b-2c)^2(4a+4b+c)$ + iff \\

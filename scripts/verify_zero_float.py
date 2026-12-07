@@ -187,13 +187,32 @@ def verify_section3_karamata_muirhead_birkhoff() -> dict[str, Any]:
         rhs = sum((as_[i] - as_[j]) * (bs_[i] - bs_[j]) for i in range(N) for j in range(i + 1, N))
         assert sp.expand(lhs - rhs) == 0
 
-    # Thm 12: Per-row weighted Jensen identity driving all-N doubly stochastic L2 contraction
+    # Thm 12: Per-row weighted Jensen identity + full symbolic N x N doubly-stochastic contraction (N = 2, 3)
     for N in range(2, 5):
         ps = sp.symbols(f"dp1:{N + 1}", real=True)
         xs = sp.symbols(f"dx1:{N + 1}", real=True)
         lhs = sum(ps) * sum(ps[j] * xs[j] ** 2 for j in range(N)) - sum(ps[j] * xs[j] for j in range(N)) ** 2
         rhs = sum(ps[j] * ps[k] * (xs[j] - xs[k]) ** 2 for j in range(N) for k in range(j + 1, N))
         assert sp.expand(lhs - rhs) == 0
+
+    W_ds, p11, p12, p21, p22 = sp.symbols("W_ds p11 p12 p21 p22", real=True)
+    ds2 = [[p11, W_ds - p11], [W_ds - p11, p11]]
+    xs2 = sp.symbols("dsx1:3", real=True)
+    lhs2 = W_ds**2 * sum(v**2 for v in xs2) - sum(sum(ds2[i][j] * xs2[j] for j in range(2)) ** 2 for i in range(2))
+    rhs2 = sum(ds2[i][j] * ds2[i][k] * (xs2[j] - xs2[k]) ** 2 for i in range(2) for j in range(2) for k in range(j + 1, 2))
+    assert sp.expand(lhs2 - rhs2) == 0
+
+    p13 = W_ds - p11 - p12
+    p23 = W_ds - p21 - p22
+    ds3 = [
+        [p11, p12, p13],
+        [p21, p22, p23],
+        [W_ds - p11 - p21, W_ds - p12 - p22, p11 + p12 + p21 + p22 - W_ds],
+    ]
+    xs3 = sp.symbols("dsy1:4", real=True)
+    lhs3 = W_ds**2 * sum(v**2 for v in xs3) - sum(sum(ds3[i][j] * xs3[j] for j in range(3)) ** 2 for i in range(3))
+    rhs3 = sum(ds3[i][j] * ds3[i][k] * (xs3[j] - xs3[k]) ** 2 for i in range(3) for j in range(3) for k in range(j + 1, 3))
+    assert sp.expand(lhs3 - rhs3) == 0
 
     return {
         "karamata_abel_N_range": [2, 3, 4, 5, 6],
@@ -280,6 +299,9 @@ def verify_section6_vasc_schur4_motzkin_choilam() -> dict[str, Any]:
     aa, bb, cc = t**2 + t + 1, 4 - t**2, 2 - t
     p7 = t**3 + t**2 - 2 * t - 1
     assert sp.expand((aa**2 + bb**2 + cc**2) ** 2 - 3 * (aa**3 * bb + bb**3 * cc + cc**3 * aa) - 7 * (t**2 + 3) * p7**2) == 0
+    assert sp.expand((aa**2 - bb**2 - aa * bb + 2 * bb * cc - cc * aa) - (t + 5) * p7) == 0
+    assert sp.expand((bb**2 - cc**2 - bb * cc + 2 * cc * aa - aa * bb) - (2 * t - 4) * p7) == 0
+    assert sp.expand((cc**2 - aa**2 - cc * aa + 2 * aa * bb - bb * cc) - (-3 * t - 1) * p7) == 0
 
     # Thm 24: Global real degree-4 Schur 2-square SOS
     S4 = x**2 * (x - y) * (x - z) + y**2 * (y - z) * (y - x) + z**2 * (z - x) * (z - y)
@@ -289,22 +311,15 @@ def verify_section6_vasc_schur4_motzkin_choilam() -> dict[str, Any]:
     M = x**4 * y**2 + x**2 * y**4 - 3 * x**2 * y**2 + 1
     assert sp.expand((x**2 + y**2) * M - (x**2 * y**2 * (x**2 + y**2 - 2) ** 2 + (x**2 * y - y) ** 2 + (x * y**2 - x) ** 2)) == 0
 
-    # Thm 26: Choi-Lam ternary sextic AM-GM SOS + all-N cyclic Laplacian identity
-    U, V, W_cl = x**4 * y**2, y**4 * z**2, z**4 * x**2
-    cl_lhs = 2 * (U + V + W_cl - 3 * x**2 * y**2 * z**2)
-    cl_rhs = (x**2 * y - y**2 * z) ** 2 * (x**2 * y + y**2 * z) + (y**2 * z - z**2 * x) ** 2 * (y**2 * z + z**2 * x) + (z**2 * x - x**2 * y) ** 2 * (z**2 * x + x**2 * y)
-    # Wait: check exact SOS for 2*(u^2 + v^2 + w^2 ...)? Let's verify exact quadratic/cubic Choi-Lam identity!
-    # With X = x^2*y, Y = y^2*z, Z = z^2*x: X^2 + Y^2 + Z^2 - (XY + YZ + ZX) = (1/2)*((X-Y)^2 + (Y-Z)^2 + (Z-X)^2),
-    # and XY + YZ + ZX = x*y*z*(x*y^2 + y*z^2 + z*x^2); even better, exact cubic AM-GM on (x^4 y^2, y^4 z^2, z^4 x^2):
-    # (u+v+w)^3 >= 27*u*v*w, or direct 3-square:
-    # 2*(x^4*y^2 + y^4*z^2 + z^4*x^2 - 3*x^2*y^2*z^2) = (x^2*y - y^2*z)^2 + (y^2*z - z^2*x)^2 + (z^2*x - x^2*y)^2 + 2*(x*y^2*z*(x - z)... ) ->
-    # Cleanest exact SOS over ALL R:
-    # (x^2 + y^2 + z^2) or direct 2*(X^3 + Y^3 + Z^3 - 3*X*Y*Z) = (X+Y+Z)*((X-Y)^2+(Y-Z)^2+(Z-X)^2) at X=x^2*y^2?
-    # Note: (x^4*y^2)*(y^4*z^2)*(z^4*x^2) = (x^2*y^2*z^2)^3!
-    # So using U^3 + V^3 + W^3 - 3UVW with U=x^4 y^2 is degree 18; instead use exact quadratic cyclic Laplacian
-    # sum_{i=1}^N (x_i - x_{i+1})^2 = 2*sum x_i^2 - 2*sum x_i x_{i+1} >= 0 AND Choi-Lam multiplier
-    # (x^2*y^2 + y^2*z^2 + z^2*x^2) * (x^4*y^2 + y^4*z^2 + z^4*x^2 - 3*x^2*y^2*z^2) ? Let's check exact identity in Limburgo!
+    # Thm 26: Ternary cubic AM-GM SOS, Choi-Lam degree-18 cubic AM-GM SOS certificate, and all-N cyclic Laplacian
     assert sp.expand(2 * (a**3 + b**3 + c**3 - 3 * a * b * c) - (a + b + c) * ((a - b) ** 2 + (b - c) ** 2 + (c - a) ** 2)) == 0
+    U, V, W_cl = x**4 * y**2, y**4 * z**2, z**4 * x**2
+    P_cl = x**2 * y**2 * z**2
+    assert sp.expand(27 * U * V * W_cl - (3 * P_cl) ** 3) == 0
+    cl_sos = (U + V + W_cl) * ((U - V) ** 2 + (V - W_cl) ** 2 + (W_cl - U) ** 2) + 6 * (
+        W_cl * (U - V) ** 2 + U * (V - W_cl) ** 2 + V * (W_cl - U) ** 2
+    )
+    assert sp.expand(2 * ((U + V + W_cl) ** 3 - 27 * U * V * W_cl) - cl_sos) == 0
     for N in range(2, 7):
         xs = sp.symbols(f"cy1:{N + 1}", real=True)
         lhs = sum((xs[i] - xs[(i + 1) % N]) ** 2 for i in range(N))
@@ -315,6 +330,7 @@ def verify_section6_vasc_schur4_motzkin_choilam() -> dict[str, Any]:
         "vasc_3sq_and_heptagon_exact": True,
         "schur4_global_2sq_exact": True,
         "motzkin_hilbert17_3sq_exact": True,
+        "choi_lam_degree18_sos_exact": True,
         "cyclic_laplacian_N_range": [2, 3, 4, 5, 6],
     }
 

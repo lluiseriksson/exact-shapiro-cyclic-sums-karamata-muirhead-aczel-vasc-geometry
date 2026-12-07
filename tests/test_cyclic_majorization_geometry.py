@@ -87,8 +87,9 @@ def test_vasc_schur4_motzkin_exact() -> None:
     res = vzf.verify_section6_vasc_schur4_motzkin_choilam()
     assert res["vasc_3sq_and_heptagon_exact"] is True
     assert res["motzkin_hilbert17_3sq_exact"] is True
+    assert res["choi_lam_degree18_sos_exact"] is True
 
-    # Exhaustive signed grid x, y in {-3..3} verifying Motzkin M(x,y) >= 0 and Schur4 >= 0 over negative reals
+    # Exhaustive signed grid x, y in {-3..3} verifying Motzkin M(x,y) >= 0 and Schur4/Choi-Lam >= 0 over negative reals
     for x, y in itertools.product(range(-3, 4), repeat=2):
         M = x**4 * y**2 + x**2 * y**4 - 3 * x**2 * y**2 + 1
         assert M >= 0
@@ -96,3 +97,4 @@ def test_vasc_schur4_motzkin_exact() -> None:
     for x, y, z in itertools.product(range(-2, 3), repeat=3):
         S4 = x**2 * (x - y) * (x - z) + y**2 * (y - z) * (y - x) + z**2 * (z - x) * (z - y)
         assert S4 >= 0
+        assert x**4 * y**2 + y**4 * z**2 + z**4 * x**2 >= 3 * x**2 * y**2 * z**2

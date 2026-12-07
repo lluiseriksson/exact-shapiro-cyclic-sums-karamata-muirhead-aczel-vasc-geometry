@@ -267,8 +267,8 @@ def shapiroWitness25 : List Int :=
 
 /-- **Theorem 5** (`shapiro_n14_strictly_positive_refutation`):
     Exact strictly-positive integer refutation of Shapiro's cyclic inequality at the sharp even
-    threshold `n = 14`: every entry of `shapiroWitness14` is strictly positive, its reduced exact
-    denominator is positive, and its exact cyclic sum satisfies `S₁₄ < 7` (`num < 7 * den`). -/
+    threshold `n = 14`: every entry of `shapiroWitness14` is strictly positive, its cross-multiplied
+    exact denominator is positive, and its exact cyclic sum satisfies `S₁₄ < 7` (`num < 7 * den`). -/
 theorem shapiro_n14_strictly_positive_refutation :
     shapiroWitness14.length = 14 ∧
     shapiroWitness14.all (fun x => decide (0 < x)) = true ∧
@@ -278,8 +278,8 @@ theorem shapiro_n14_strictly_positive_refutation :
 
 /-- **Theorem 6** (`shapiro_n25_strictly_positive_odd_refutation`):
     Exact strictly-positive integer refutation of Shapiro's cyclic inequality at the sharp odd
-    threshold `n = 25`: every entry of `shapiroWitness25` is strictly positive, its reduced exact
-    denominator is positive, and its exact cyclic sum satisfies `S₂₅ < 25/2` (`2 * num < 25 * den`). -/
+    threshold `n = 25`: every entry of `shapiroWitness25` is strictly positive, its cross-multiplied
+    exact denominator is positive, and its exact cyclic sum satisfies `S₂₅ < 25/2` (`2 * num < 25 * den`). -/
 theorem shapiro_n25_strictly_positive_odd_refutation :
     shapiroWitness25.length = 25 ∧
     shapiroWitness25.all (fun x => decide (0 < x)) = true ∧
@@ -294,10 +294,10 @@ theorem shapiro_n25_strictly_positive_odd_refutation :
 
 /-- **Theorem 7** (`all_N_karamata_abel_summation_majorization`):
     Universal all-`N` Karamata (1932) discrete Abel-summation majorization identity and inequality:
-    for `N ≥ 1`, any slope sequence `c : Nat → Int`, and sequences `x, y : Nat → Int`,
-    (i) `∑_{i=1}^N c_i*(x_i - y_i) = c_N*(S_x(N) - S_y(N)) + ∑_{k=1}^{N-1} (c_k - c_{k+1})*(S_x(k) - S_y(k))`;
-    (ii) If `c` is nonincreasing (`c_{k+1} ≤ c_k`), all prefix sums satisfy `S_y(k) ≤ S_x(k)`,
-         and total sums agree (`S_x(N) = S_y(N)`), then `∑ c_i*y_i ≤ ∑ c_i*x_i`. -/
+    for any `N : Nat` (sums of length `N + 1`), any slope sequence `c : Nat → Int`, and sequences `x, y : Nat → Int`,
+    (i) `∑_{i=1}^{N+1} c_i*(x_i - y_i) = c_{N+1}*(S_x(N+1) - S_y(N+1)) + ∑_{k=1}^{N} (c_k - c_{k+1})*(S_x(k) - S_y(k))`;
+    (ii) If `c` is nonincreasing (`c_{k+1} ≤ c_k` for `1 ≤ k ≤ N`), all prefix sums satisfy `S_y(k) ≤ S_x(k)`,
+         and total sums agree (`S_x(N+1) = S_y(N+1)`), then `0 ≤ ∑_{i=1}^{N+1} c_i*(x_i - y_i)`. -/
 theorem all_N_karamata_abel_summation_majorization (c x y : Nat → Int) (N : Nat) :
     sum1 (fun i => c i * (x i - y i)) (N + 1)
       = c (N + 1) * (sum1 x (N + 1) - sum1 y (N + 1))
@@ -859,8 +859,8 @@ theorem rado_incremental_amgm_n4_sos (W T : Int) (hW : 0 < W) (hT : 0 < T) :
   · intro heq; subst heq; grind
 
 /-- **Theorem 20** (`popoviciu_incremental_amgm_n3_sos`):
-    Exact Popoviciu (1956) `n = 3` multiplicative incremental AM-GM tower identity
-    (`(A₃/G₃)^3 ≥ (A₂/G₂)^2`, cleared by `108`):
+    Exact Popoviciu `n = 3` multiplicative incremental AM-GM tower identity
+    (`(A₃/G₃)^3 ≥ (A₂/G₂)^2`, cleared by `108*a*b*c`):
     `4*(a + b + c)^3 - 27*(a + b)^2*c = (a + b - 2*c)^2 * (4*a + 4*b + c) ≥ 0`,
     with exact biconditional equality iff `a + b = 2*c` for `a, b, c > 0`. -/
 theorem popoviciu_incremental_amgm_n3_sos (a b c : Int) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
@@ -1039,9 +1039,11 @@ theorem motzkin_hilbert17_three_square_multiplier_sos (x y : Int) :
 /-- **Theorem 26** (`choi_lam_and_all_N_cyclic_laplacian_cone`):
     (i) Exact ternary cubic AM-GM SOS identity `2*(a^3 + b^3 + c^3 - 3*a*b*c) = (a+b+c)*((a-b)^2+(b-c)^2+(c-a)^2)`
         and Choi-Lam (1977) ternary sextic inequality `3*x^2*y^2*z^2 ≤ x^4*y^2 + y^4*z^2 + z^4*x^2`
-        valid over ALL of `Z` (by setting `a = x^2*y^2`, `b = y^2*z^2`, `c = z^2*x^2` or direct cubic AM-GM);
-    (ii) Universal all-`N` cyclic Laplacian quadratic-form identity for `N ≥ 1`:
-         `∑_{i=1}^N (x_i - x_{next(i)})^2 = 2*∑_{i=1}^N x_i^2 - 2*∑_{i=1}^N x_i*x_{next(i)} ≥ 0`. -/
+        valid over ALL of `Z` (proved via the degree-18 cubic AM-GM SOS certificate
+        `2*((U+V+W)^3 - 27*U*V*W) = (U+V+W)*((U-V)^2+(V-W)^2+(W-U)^2) + 6*(W*(U-V)^2+U*(V-W)^2+V*(W-U)^2) ≥ 0`
+        on `U = x^4*y^2`, `V = y^4*z^2`, `W = z^4*x^2` with `27*U*V*W = (3*x^2*y^2*z^2)^3` and monotonicity of `t ↦ t^3`);
+    (ii) Universal all-`N` cyclic Laplacian quadratic-form identity for length `N + 1`:
+         `∑_{i=1}^{N+1} (u_i - u_{nxt(i)})^2 = 2*∑_{i=1}^{N+1} u_i^2 - 2*∑_{i=1}^{N+1} u_i*u_{nxt(i)} ≥ 0`. -/
 theorem choi_lam_and_all_N_cyclic_laplacian_cone (a b c x y z : Int) (u : Nat → Int) (N : Nat) :
     2 * (a ^ 3 + b ^ 3 + c ^ 3 - 3 * a * b * c)
       = (a + b + c) * ((a - b) ^ 2 + (b - c) ^ 2 + (c - a) ^ 2) ∧

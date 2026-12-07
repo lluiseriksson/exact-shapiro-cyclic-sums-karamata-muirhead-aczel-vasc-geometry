@@ -38,7 +38,7 @@ def main() -> None:
     x14_0 = [mp.mpf(v) for v in (0, 42, 2, 42, 4, 41, 5, 39, 4, 38, 2, 38, 0, 40)]
     x25_0 = [mp.mpf(v) for v in (0, 85, 0, 101, 0, 120, 14, 129, 41, 116, 59, 93, 64, 71, 63, 52, 60, 36, 58, 23, 58, 12, 62, 3, 71)]
 
-    # Exact zero-crossing eps* for n=14 and n=25 (in units of 1e-2)
+    # Exact zero-crossing eps* for n=14 and n=25
     eps14_zero = mp.findroot(lambda e: shapiro_sum([v + e for v in x14_0]) - mp.mpf(7), mp.mpf("0.012"))
     eps25_zero = mp.findroot(lambda e: shapiro_sum([v + e for v in x25_0]) - mp.mpf("12.5"), mp.mpf("0.35"))
 
