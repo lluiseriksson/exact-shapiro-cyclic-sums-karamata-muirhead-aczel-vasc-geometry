@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Exact Cyclic Sum, Majorization, and Lorentzian-Cone Deficit Geometry: Nesbitt-Mordell-Shapiro Cyclic Sums and Integer Refutations (n=14, 25), Karamata-Muirhead-Birkhoff SOS Towers, Aczel-Popoviciu-Bellman Lorentzian Deficits, Rado-Popoviciu Incremental Mean Gaps, and Vasc-Schur-Motzkin Positivity Cones"
+authors:
+  - family-names: Eriksson
+    given-names: Lluis
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: "editor@airr.science"
+date-released: "2026-12-07"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/lluiseriksson/exact-shapiro-cyclic-sums-karamata-muirhead-aczel-vasc-geometry"
+keywords:
+  - Shapiro cyclic inequality
+  - Nesbitt inequality
+  - Karamata majorization
+  - Muirhead inequality
+  - Aczel Lorentzian inequality
+  - Popoviciu inequality
+  - Bellman inequality
+  - Rado inequality
+  - Vasc quartic inequality
+  - Motzkin polynomial
+  - Lean 4 formal verification

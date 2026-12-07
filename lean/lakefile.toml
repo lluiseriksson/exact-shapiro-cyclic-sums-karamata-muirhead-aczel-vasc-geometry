@@ -1,0 +1,7 @@
+name = "ShapiroKaramataAczelVascGeometry"
+version = "1.0.0"
+defaultTargets = ["ShapiroKaramataAczelVascGeometry"]
+
+[[lean_lib]]
+name = "ShapiroKaramataAczelVascGeometry"
+moreLeanArgs = ["-DwarningAsError=true"]
